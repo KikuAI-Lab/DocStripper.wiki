@@ -37,6 +37,46 @@ No! The web application works entirely in your browser. Just visit the website a
 - **Fast Clean**: Instant rule-based cleaning using pattern matching
 - **Smart Clean**: AI-powered cleaning using on-device LLM (requires WebGPU, slower but more intelligent)
 
+### What's the difference between Conservative and Aggressive modes?
+
+- **Conservative Mode** (default): Safe defaults that preserve lists and tables. Removes noise but never merges lines or normalizes whitespace. Recommended for most users.
+- **Aggressive Mode**: More aggressive cleaning that merges broken lines and normalizes whitespace, but still protects lists and tables. Use with caution on complex documents.
+
+### What does "Dehyphenate" do?
+
+Dehyphenation safely joins words broken across lines. For example, "auto-\nmatic" becomes "automatic". It only works when the continuation starts with lowercase letters to avoid false positives.
+
+### What are "Repeating Headers/Footers"?
+
+Headers or footers that appear on ≥70% of pages are automatically detected and removed. This helps clean documents where headers/footers aren't in the known pattern list but repeat across pages.
+
+### How does merge broken lines work?
+
+In Aggressive mode, lines broken mid-sentence are merged back together. For example:
+```
+This is a sentence
+broken across lines.
+```
+becomes:
+```
+This is a sentence broken across lines.
+```
+
+Lists and tables are protected from merging to preserve formatting.
+
+### What does whitespace normalization do?
+
+In Aggressive mode, whitespace normalization:
+- Collapses multiple spaces into single spaces
+- Normalizes tabs to spaces
+- Trims trailing spaces
+
+Table blocks are detected and protected to preserve table formatting.
+
+### Can I see what changed before downloading?
+
+Yes! The web app shows a side-by-side preview: Original | Cleaned. You can scroll through both versions to see exactly what was removed or changed.
+
 ### Why does Smart Clean require a download?
 
 Smart Clean downloads a small AI model (~100-200 MB) to run locally in your browser. This download happens only once and is cached for future use.
