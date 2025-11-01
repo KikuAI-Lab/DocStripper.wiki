@@ -19,7 +19,7 @@ Welcome to the DocStripper documentation wiki! This wiki contains comprehensive 
 
 ## 📖 What is DocStripper?
 
-DocStripper is an AI-powered batch document cleaner that automatically removes noise from text documents:
+DocStripper is an AI-powered batch document cleaner that automatically removes noise from text documents. Supports `.txt`, `.docx`, and `.pdf` files in both web and CLI versions:
 
 - **Page numbers** - Lines with only digits (1, 2, 3...), Roman numerals (I, II, III), or letters (A, B, C)
 - **Headers/Footers** - Common patterns like "Page X of Y", "Confidential", "DRAFT", "INTERNAL USE ONLY"

@@ -123,8 +123,10 @@ python tool.py --undo
 ### Supported Formats
 
 - `.txt` - Plain text files
-- `.docx` - Microsoft Word documents
-- `.pdf` - PDF files (requires poppler-utils)
+- `.docx` - Microsoft Word documents  
+- `.pdf` - PDF files
+  - **Web**: Automatic (uses PDF.js library - no installation needed)
+  - **CLI**: Requires `pdftotext` from poppler-utils
 
 ### Command Options
 

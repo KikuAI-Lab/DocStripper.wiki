@@ -13,6 +13,12 @@ DocStripper web application requires no installation! Just visit:
   - Firefox 110+
   - Safari 18+
 
+### Supported File Formats (Web)
+
+- `.txt` - Plain text files (automatic)
+- `.docx` - Microsoft Word documents (automatic)
+- `.pdf` - PDF files (automatic, uses PDF.js library - no installation needed)
+
 ## CLI Tool
 
 ### Prerequisites

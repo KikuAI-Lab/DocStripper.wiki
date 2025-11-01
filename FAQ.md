@@ -18,7 +18,9 @@ Yes! DocStripper is completely free and open-source (MIT License).
 
 - `.txt` - Plain text files
 - `.docx` - Microsoft Word documents  
-- `.pdf` - PDF files (CLI only, requires poppler-utils)
+- `.pdf` - PDF files
+  - **Web**: Automatic support (uses PDF.js library)
+  - **CLI**: Requires `pdftotext` from poppler-utils
 
 ## Web Application
 
