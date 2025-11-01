@@ -12,10 +12,12 @@
 4. Choose cleaning mode type:
    - **Conservative** (default): Safe defaults, preserves lists and tables
    - **Aggressive**: More aggressive cleaning with merge and whitespace normalization
-5. Configure cleaning options
+5. Configure cleaning options (optional - hidden in "Advanced Options" menu)
 6. Click "Start Cleaning"
 7. Review side-by-side preview (Original | Cleaned)
 8. Download or copy the cleaned results
+
+**Note**: All individual cleaning options are hidden in the "Advanced Options" collapsible menu by default. Only the Fast/Smart Clean mode selector and Conservative/Aggressive mode selector are visible for a cleaner interface.
 
 ### Cleaning Modes
 
@@ -29,6 +31,13 @@
 - **Method**: AI-powered with on-device LLM
 - **Requirements**: WebGPU support, ~100-200 MB one-time download
 - **Best for**: Complex documents with unusual patterns
+- **Mode-Aware**: Conservative/Aggressive modes affect LLM prompts
+  - Conservative: Cautious prompts that preserve structure
+  - Aggressive: Thorough prompts that allow merging and normalization
+- **Post-Processing**: After LLM processing, applies:
+  - Dehyphenation (if enabled)
+  - Merge broken lines (if enabled in Aggressive mode)
+  - Whitespace normalization (if enabled in Aggressive mode)
 
 ### Cleaning Mode Types
 
@@ -62,12 +71,19 @@ More aggressive cleaning:
 - **Remove Punctuation Lines**: Removes lines with only symbols (---, ***, ===) or single bullets (•, *, ·)
 - **Preserve Paragraph Spacing**: Keeps one empty line between paragraphs
 
-#### Advanced Options (Available in Aggressive Mode)
+#### Advanced Options (Collapsible Menu)
+All cleaning options are available in the "Advanced Options" menu:
+
+- **Remove Empty Lines**: Removes blank and whitespace-only lines
+- **Remove Page Numbers**: Removes lines with only digits, Roman numerals, or letters
+- **Remove Headers/Footers**: Removes common patterns (includes repeating headers/footers)
+- **Remove Duplicates**: Collapses consecutive identical lines
+- **Remove Punctuation Lines**: Removes lines with only symbols or single bullets
+- **Preserve Paragraph Spacing**: Keeps one empty line between paragraphs
 - **Dehyphenate**: Safe dehyphenation - joins "auto-\nmatic" → "automatic" (only lowercase continuations)
-- **Merge Broken Lines**: Merges lines broken mid-sentence (protects lists and tables)
-- **Normalize Whitespace**: Collapses multiple spaces, normalizes tabs (protects tables)
+- **Merge Broken Lines**: Merges lines broken mid-sentence (protects lists and tables) - Enabled in Aggressive mode
+- **Normalize Whitespace**: Collapses multiple spaces, normalizes tabs (protects tables) - Enabled in Aggressive mode
 - **Keep Table Spacing**: Preserves spacing in detected table blocks when normalizing whitespace
-- **Normalize Unicode Punctuation**: Normalizes curly quotes and dashes to ASCII (optional, default OFF)
 
 ### Preview & Results
 

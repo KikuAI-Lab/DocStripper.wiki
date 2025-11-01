@@ -36,6 +36,9 @@ No! The web application works entirely in your browser. Just visit the website a
 
 - **Fast Clean**: Instant rule-based cleaning using pattern matching
 - **Smart Clean**: AI-powered cleaning using on-device LLM (requires WebGPU, slower but more intelligent)
+  - **Mode-aware**: Conservative/Aggressive modes influence the LLM prompts
+  - **Post-processing**: After LLM processing, applies dehyphenation, merge lines, and whitespace normalization (if enabled)
+  - Provides more intelligent cleaning for complex documents with unusual patterns
 
 ### What's the difference between Conservative and Aggressive modes?
 
@@ -124,9 +127,26 @@ Fast Clean uses pattern matching to identify and remove:
 
 Smart Clean uses an on-device Large Language Model (LLM) to intelligently analyze each line and decide whether to keep, remove, or modify it based on context.
 
+**Two-stage process:**
+
+1. **LLM Processing**: The AI model analyzes the text based on:
+   - Your selected cleaning options (removeEmptyLines, removePageNumbers, etc.)
+   - The Conservative/Aggressive mode (affects prompt instructions)
+   - Conservative mode: Cautious prompts that preserve structure
+   - Aggressive mode: Thorough prompts that allow merging and normalization
+
+2. **Post-Processing**: After LLM processing, applies:
+   - Dehyphenation (if enabled)
+   - Merge broken lines (if enabled in Aggressive mode)
+   - Whitespace normalization (if enabled in Aggressive mode)
+
+This ensures consistent behavior between Fast Clean and Smart Clean modes.
+
 ### Can I customize what gets removed?
 
 Yes! Both modes support customizable cleaning options. In Smart Clean mode, unchecked options are preserved in the output.
+
+**Note**: Individual cleaning options are hidden in the "Advanced Options" collapsible menu by default. You can expand it to configure specific options, but the default settings work well for most documents.
 
 ### What's the maximum file size?
 

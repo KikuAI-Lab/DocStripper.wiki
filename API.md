@@ -58,25 +58,82 @@ AI-powered document cleaning using WebLLM.
 const cleaner = new SmartCleaner();
 ```
 
+#### Constructor
+
+```javascript
+new SmartCleaner()
+```
+
+Creates a new SmartCleaner instance with default settings.
+
+#### Settings
+
+```javascript
+{
+  removeEmptyLines: boolean,           // Default: true
+  removePageNumbers: boolean,           // Default: true
+  removeHeadersFooters: boolean,        // Default: true
+  removeDuplicates: boolean,            // Default: true
+  removePunctuationLines: boolean,     // Default: true
+  preserveParagraphSpacing: boolean,    // Default: true
+  dehyphenate: boolean,                 // Default: true
+  mergeBrokenLines: boolean,           // Default: false (enabled in Aggressive mode)
+  normalizeWhitespace: boolean,         // Default: false (enabled in Aggressive mode)
+  keepTableSpacing: boolean,           // Default: true
+  cleaningModeType: string              // 'conservative' or 'aggressive'
+}
+```
+
 #### Methods
 
 ##### `setSettings(settings: Object): void`
 
 Update cleaning settings for the AI model.
 
+**Parameters:**
+- `settings`: Object with cleaning options and `cleaningModeType`
+
+**Note**: `cleaningModeType` affects the LLM prompt:
+- `'conservative'`: Cautious prompts that preserve structure
+- `'aggressive'`: Thorough prompts that allow merging and normalization
+
 ##### `setProgressCallback(callback: Function): void`
 
 Set callback for progress updates.
 
-##### `cleanText(text: string, settings: Object): Promise<string>`
+**Parameters:**
+- `callback`: Function(percent: number, message: string)
 
-Clean text using AI model.
+##### `cleanText(text: string, settings: Object): Promise<Object>`
+
+Clean text using AI model with post-processing.
 
 **Parameters:**
 - `text`: String to clean
-- `settings`: Cleaning options (same as DocStripper options)
+- `settings`: Cleaning options (includes `cleaningModeType`)
 
-**Returns:** Promise resolving to cleaned text string
+**Returns:** Promise resolving to:
+```javascript
+{
+  text: string,           // Cleaned text
+  stats: {
+    linesRemoved: number,
+    duplicatesCollapsed: number,
+    emptyLinesRemoved: number,
+    headerFooterRemoved: number,
+    punctuationLinesRemoved: number,
+    dehyphenatedTokens: number,
+    mergedLines: number
+  }
+}
+```
+
+**Processing Flow:**
+1. LLM analyzes text based on mode and settings
+2. Post-processing applies:
+   - Dehyphenation (if enabled)
+   - Merge broken lines (if enabled)
+   - Whitespace normalization (if enabled)
 
 ##### `cancel(): void`
 

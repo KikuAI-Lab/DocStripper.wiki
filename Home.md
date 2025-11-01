@@ -21,19 +21,26 @@ Welcome to the DocStripper documentation wiki! This wiki contains comprehensive 
 
 DocStripper is an AI-powered batch document cleaner that automatically removes noise from text documents:
 
-- **Page numbers** - Lines with only digits (1, 2, 3...)
-- **Headers/Footers** - Common patterns like "Page X of Y", "Confidential"
+- **Page numbers** - Lines with only digits (1, 2, 3...), Roman numerals (I, II, III), or letters (A, B, C)
+- **Headers/Footers** - Common patterns like "Page X of Y", "Confidential", "DRAFT", "INTERNAL USE ONLY"
+- **Repeating Headers/Footers** - Headers/footers that appear on ≥70% of pages (detected automatically)
 - **Duplicate lines** - Consecutive identical lines
 - **Empty lines** - Whitespace-only lines
-- **Punctuation lines** - Lines with only symbols (---, ***, ===)
+- **Punctuation lines** - Lines with only symbols (---, ***, ===) or single bullets (•, *, ·)
+- **Hyphenation** - Safe dehyphenation: "auto-\nmatic" → "automatic" (only lowercase continuations)
 
 ### Features
 
 - 🤖 **Smart Clean (Beta)** - AI-powered cleaning using on-device LLM
+  - Mode-aware: Conservative/Aggressive modes influence LLM prompts
+  - Post-processing: Applies dehyphenation, merge lines, and whitespace normalization after LLM processing
 - ⚡ **Fast Clean** - Instant rule-based cleaning
+- 🛡️ **Conservative Mode** - Safe defaults that preserve lists and tables
+- ⚡ **Aggressive Mode** - More aggressive cleaning with merge and whitespace normalization
 - 🔒 **100% Private** - All processing happens in your browser
 - 🌐 **Web App** - No installation required
 - 🖥️ **CLI Tool** - Command-line interface for batch processing
+- 📱 **Mobile Responsive** - Optimized for mobile devices
 
 ## Getting Started
 
